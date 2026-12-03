@@ -29,7 +29,7 @@ pipeline {
     stage('Regression tests (@regression)') {
       steps {
         withCredentials([usernamePassword(
-          credentialsId: 'demo-web-shop-test-account',
+          credentialsId: 'f3ea952a-78dc-4ef2-ae6f-b28f4674cb8f',
           usernameVariable: 'TEST_USER_EMAIL',
           passwordVariable: 'TEST_USER_PASSWORD'
         )]) {
