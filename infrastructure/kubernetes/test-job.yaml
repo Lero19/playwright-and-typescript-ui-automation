@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aegis-tests
+  namespace: aegis-qe
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: test-runner
+        image: YOUR_REGISTRY/aegis-qe:latest
+        command: ["npm", "run", "test:smoke"]
+        envFrom:
+        - configMapRef: { name: aegis-config }
+        resources:
+          requests: { cpu: "500m", memory: "1Gi" }
+          limits: { cpu: "2", memory: "3Gi" }

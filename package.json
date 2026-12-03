@@ -1,0 +1,38 @@
+{
+  "name": "aegis-qe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adaptive Quality Engineering platform",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && cucumber-js --config cucumber.js",
+    "test:smoke": "npm run test -- --tags @smoke",
+    "test:login": "npm run test -- --tags @login",
+    "test:registration": "npm run test -- --tags @registration",
+    "test:search": "npm run test -- --tags @search",
+    "test:cart": "npm run test -- --tags @cart",
+    "test:checkout": "npm run test -- --tags @checkout",
+    "test:admin": "npm run test -- --tags @admin",
+    "test:regression": "npm run test -- --tags @regression",
+    "test:parallel": "npm run test -- --parallel 4",
+    "test:tag": "npm run test -- --tags",
+    "unit": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "allure-commandline": "^2.32.0",
+    "allure-cucumberjs": "^3.0.0",
+    "dotenv": "^16.4.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  }
+}

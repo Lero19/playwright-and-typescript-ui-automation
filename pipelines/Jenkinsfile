@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
+  stages {
+    stage('Install') { steps { sh 'npm ci' } }
+    stage('Quality Checks') { steps { sh 'npm run typecheck'; sh 'npm run unit' } }
+    stage('Docker Build') { steps { sh 'docker build -f infrastructure/docker/Dockerfile -t aegis-qe:${BUILD_NUMBER} .' } }
+    stage('Smoke Tests') { steps { sh 'docker run --rm -e BASE_URL=https://demowebshop.tricentis.com aegis-qe:${BUILD_NUMBER} npm run test:smoke' } }
+  }
+  post { always { archiveArtifacts artifacts: 'allure-results/**,logs/**', allowEmptyArchive: true } }
+}

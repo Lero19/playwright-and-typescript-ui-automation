@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegis-worker
+  namespace: aegis-qe
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: aegis-worker }
+  template:
+    metadata:
+      labels: { app: aegis-worker }
+    spec:
+      containers:
+      - name: worker
+        image: YOUR_REGISTRY/aegis-qe:latest
+        command: ["npm","run","test:smoke"]
+        envFrom:
+        - configMapRef: { name: aegis-config }
+        resources:
+          requests: { cpu: "250m", memory: "512Mi" }
+          limits: { cpu: "1", memory: "2Gi" }

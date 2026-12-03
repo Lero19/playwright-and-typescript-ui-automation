@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegis-config
+  namespace: aegis-qe
+data:
+  BASE_URL: https://demowebshop.tricentis.com
+  HEADLESS: "true"
+  LOG_LEVEL: info
+  AI_HEALING_ENABLED: "false"
+  CUCUMBER_PARALLEL: "4"

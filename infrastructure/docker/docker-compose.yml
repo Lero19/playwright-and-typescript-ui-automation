@@ -1,0 +1,13 @@
+services:
+  aegis-runner:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    environment:
+      BASE_URL: https://demowebshop.tricentis.com
+      HEADLESS: "true"
+      LOG_LEVEL: info
+      TEST_USER_EMAIL: ${TEST_USER_EMAIL:-}
+      TEST_USER_PASSWORD: ${TEST_USER_PASSWORD:-}
+    volumes:
+      - ../../allure-results:/app/allure-results

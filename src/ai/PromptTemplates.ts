@@ -1,0 +1,1 @@
+export const locatorPrompt = `Suggest one locator for the intended UI element using the supplied DOM snapshot. Return JSON only with kind, value, rationale. Never suggest an action. Prefer accessible role/name or label over CSS.`;
