@@ -1,11 +1,48 @@
 pipeline {
   agent any
-  options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
+  options { timestamps(); timeout(time: 60, unit: 'MINUTES') }
   stages {
-    stage('Install') { steps { sh 'npm ci' } }
-    stage('Quality Checks') { steps { sh 'npm run typecheck'; sh 'npm run unit' } }
-    stage('Docker Build') { steps { sh 'docker build -f infrastructure/docker/Dockerfile -t aegis-qe:${BUILD_NUMBER} .' } }
-    stage('Smoke Tests') { steps { sh 'docker run --rm -e BASE_URL=https://demowebshop.tricentis.com aegis-qe:${BUILD_NUMBER} npm run test:smoke' } }
+    stage('Build test image') {
+      steps {
+        script {
+          if (isUnix()) {
+            sh 'docker compose -f infrastructure/docker/docker-compose.yml build aegis-runner'
+          } else {
+            bat 'docker compose -f infrastructure/docker/docker-compose.yml build aegis-runner'
+          }
+        }
+      }
+    }
+    stage('Quality checks') {
+      steps {
+        script {
+          if (isUnix()) {
+            sh 'docker compose -f infrastructure/docker/docker-compose.yml run --rm --no-deps aegis-runner npm run lint'
+            sh 'docker compose -f infrastructure/docker/docker-compose.yml run --rm --no-deps aegis-runner npm run unit'
+          } else {
+            bat 'docker compose -f infrastructure/docker/docker-compose.yml run --rm --no-deps aegis-runner npm run lint'
+            bat 'docker compose -f infrastructure/docker/docker-compose.yml run --rm --no-deps aegis-runner npm run unit'
+          }
+        }
+      }
+    }
+    stage('Regression tests (@regression)') {
+      steps {
+        withCredentials([usernamePassword(
+          credentialsId: 'demo-web-shop-test-account',
+          usernameVariable: 'TEST_USER_EMAIL',
+          passwordVariable: 'TEST_USER_PASSWORD'
+        )]) {
+          script {
+            if (isUnix()) {
+              sh 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression'
+            } else {
+              bat 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression'
+            }
+          }
+        }
+      }
+    }
   }
   post { always { archiveArtifacts artifacts: 'allure-results/**,logs/**', allowEmptyArchive: true } }
 }

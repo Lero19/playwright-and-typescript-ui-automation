@@ -11,3 +11,4 @@ services:
       TEST_USER_PASSWORD: ${TEST_USER_PASSWORD:-}
     volumes:
       - ../../allure-results:/app/allure-results
+      - ../../logs:/app/logs

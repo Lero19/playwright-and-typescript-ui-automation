@@ -1,4 +1,4 @@
-@authentication @login
+@authentication @login @regression
 Feature: Customer authentication and account access
   As a registered customer
   I want secure and reliable access to my account

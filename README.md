@@ -33,6 +33,20 @@ npm run test:tag -- "@login and @smoke"
 npm run test:tag -- "@regression and not @admin"
 ```
 
+## Run the regression suite in Docker
+
+Start Docker Desktop with the Linux container engine, then run this from the repository root:
+
+```powershell
+docker compose --env-file .env -f infrastructure/docker/docker-compose.yml run --build --rm aegis-runner npm run test:regression
+```
+
+The container runs headless. Allure results and logs are written back to the repository's `allure-results/` and `logs/` folders. Generate and open the report with the Allure commands below. The `@regression` suite includes registration and checkout flows against the shared Demo Web Shop, so a run creates test accounts and orders.
+
+## Jenkins regression job
+
+Configure the Jenkins Pipeline job to load `pipelines/Jenkinsfile` from this repository's `main` branch. Add a Jenkins Username with password credential with ID `demo-web-shop-test-account`; use the registered Demo Web Shop test account. The pipeline builds the Docker image, runs lint and unit checks, then runs `npm run test:regression` inside Docker and archives the Allure results and logs.
+
 ## Allure reports
 Each Gherkin step attaches a screenshot, and each scenario attaches a Playwright trace archive. Generate and open the report after a run:
 ```bash

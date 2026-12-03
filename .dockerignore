@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+node_modules
+dist
+allure-results
+allure-report
+logs
+test-results
+playwright-report
+coverage
+*.zip

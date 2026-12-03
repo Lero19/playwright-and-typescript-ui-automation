@@ -8,7 +8,7 @@ import { HomePage } from '../pages/home.page.js';
 import { LoginPage } from '../pages/login.page.js';
 import { PasswordRecoveryPage } from '../pages/password.recovery.page.js';
 import { RegisterPage, type RegistrationUser } from '../pages/registration.page.js';
-import { SearchPage } from '../pages/SearchPage.js';
+import { SearchPage } from '../pages/search.page.js';
 import { ScreenshotManager } from '../observability/ScreenshotManager.js';
 import { TraceCollector } from '../observability/TraceCollector.js';
 

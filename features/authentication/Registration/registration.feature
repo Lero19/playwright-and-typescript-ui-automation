@@ -1,4 +1,4 @@
-@registration
+@registration @regression
 Feature: Customer registration
 
   As a prospective customer
