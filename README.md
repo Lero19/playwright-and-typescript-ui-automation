@@ -45,7 +45,7 @@ The container runs headless. Allure results and logs are written back to the rep
 
 ## Jenkins regression job
 
-Configure the Jenkins Pipeline job to load `pipelines/Jenkinsfile` from this repository's `main` branch. Add a Jenkins Username with password credential with ID `demo-web-shop-test-account`; use the registered Demo Web Shop test account. The pipeline builds the Docker image, runs lint and unit checks, then runs `npm run test:regression` inside Docker and archives the Allure results and logs.
+Configure the Jenkins Pipeline job to load `Jenkinsfile` from this repository's `main` branch. Add a Jenkins Username with password credential with ID `demo-web-shop-test-account`; use the registered Demo Web Shop test account. The pipeline builds the Docker image, runs lint and unit checks, then runs `npm run test:regression` inside Docker and archives the Allure results and logs.
 
 ## Allure reports
 Each Gherkin step attaches a screenshot, and each scenario attaches a Playwright trace archive. Generate and open the report after a run:
