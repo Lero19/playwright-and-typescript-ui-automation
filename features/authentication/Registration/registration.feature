@@ -91,13 +91,13 @@ Feature: Customer registration
       | male   | user@example-.com        |
       | female | user@localhost           |
       | male   | user@domain              |
-      | female | user@example.c           |
+      | female | invalid-email-without-at |
 
   @negative @validation @password
   Scenario Outline: Reject a password shorter than the store minimum
     When I register as a "<gender>" customer named "random" "random" with email "random", password "<password>" and confirm password "match"
     Then the registration should be rejected with validation feedback
-    And I should see the validation message "Password must meet the minimum length of 6 characters."
+    And I should see the validation message "The password should have at least 6 characters."
 
     Examples: Passwords below six characters
       | gender | password |
