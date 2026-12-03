@@ -44,5 +44,14 @@ pipeline {
       }
     }
   }
-  post { always { archiveArtifacts artifacts: 'allure-results/**,logs/**', allowEmptyArchive: true } }
+  post {
+    always {
+      archiveArtifacts artifacts: 'allure-results/**,logs/**', allowEmptyArchive: true
+      allure([
+        includeProperties: false,
+        reportBuildPolicy: 'ALWAYS',
+        results: [[path: 'allure-results']]
+      ])
+    }
+  }
 }
