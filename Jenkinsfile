@@ -1,6 +1,10 @@
 pipeline {
   agent any
   options { timestamps(); timeout(time: 60, unit: 'MINUTES') }
+  triggers {
+    cron('TZ=Africa/Johannesburg\n0 8,12,16 * * *')
+    pollSCM('H/5 * * * *')
+  }
   stages {
     stage('Build test image') {
       steps {
