@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { BasePage } from './base.page.js';
-import { locatorRegistry } from '../resilience/LocatorRegistry.js';
 import { Logger } from '../observability/Logger.js';
 import { environment } from '../config/environment.js';
 
@@ -14,18 +13,16 @@ export class PasswordRecoveryPage extends BasePage {
 
   async expectOnRecoveryPage(): Promise<void> {
     await expect(this.page).toHaveURL(/\/passwordrecovery(?:\?|$)/);
-    await expect(this.page.locator('#Email')).toBeVisible({ timeout: environment.timeoutMs });
-    await expect(
-      this.page.locator('input.password-recovery-button[name="send-email"]')
-    ).toBeVisible({ timeout: environment.timeoutMs });
-    await this.resolve(locatorRegistry.recoveryEmail);
-    await this.resolve(locatorRegistry.recoverySubmit);
+    await this.expectRecoveryFormReady();
   }
 
   async recoverPassword(email: string): Promise<void> {
     this.log.info({}, 'Submitting password recovery request');
-    await (await this.resolve(locatorRegistry.recoveryEmail)).fill(email);
-    await (await this.resolve(locatorRegistry.recoverySubmit)).click();
+    await this.expectRecoveryFormReady();
+    await this.page.locator('#Email').fill(email, { timeout: environment.timeoutMs });
+    await this.page
+      .locator('input.password-recovery-button[name="send-email"]')
+      .click({ timeout: environment.timeoutMs });
   }
 
   async expectRecoveryFeedback(): Promise<void> {
@@ -34,5 +31,17 @@ export class PasswordRecoveryPage extends BasePage {
       .filter({ hasText: /\S/ })
       .first();
     await expect(feedback).toBeVisible();
+  }
+
+  private async expectRecoveryFormReady(): Promise<void> {
+    const emailInput = this.page.locator('#Email');
+    const submitButton = this.page.locator(
+      'input.password-recovery-button[name="send-email"]'
+    );
+
+    await expect(emailInput).toBeVisible({ timeout: environment.timeoutMs });
+    await expect(emailInput).toBeEnabled({ timeout: environment.timeoutMs });
+    await expect(submitButton).toBeVisible({ timeout: environment.timeoutMs });
+    await expect(submitButton).toBeEnabled({ timeout: environment.timeoutMs });
   }
 }
