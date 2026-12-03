@@ -1,4 +1,4 @@
-# Aegis QE
+# Playwright and Typescript UI Automation
 **Adaptive Quality Engineering | Deterministic-first, AI-assisted testing**
 
 BDD + Playwright + TypeScript framework targeting https://demowebshop.tricentis.com
