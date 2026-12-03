@@ -35,9 +35,9 @@ pipeline {
         )]) {
           script {
             if (isUnix()) {
-              sh 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression'
+              sh 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression -- --format progress'
             } else {
-              bat 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression'
+              bat 'docker compose -f infrastructure/docker/docker-compose.yml run --rm aegis-runner npm run test:regression -- --format progress'
             }
           }
         }
