@@ -28,6 +28,16 @@ pipeline {
     }
     stage('Regression tests (@regression)') {
       steps {
+        dir('allure-results') {
+          deleteDir()
+        }
+        script {
+          if (isUnix()) {
+            sh 'mkdir -p allure-results'
+          } else {
+            bat 'if not exist allure-results mkdir allure-results'
+          }
+        }
         withCredentials([usernamePassword(
           credentialsId: 'f3ea952a-78dc-4ef2-ae6f-b28f4674cb8f',
           usernameVariable: 'TEST_USER_EMAIL',
