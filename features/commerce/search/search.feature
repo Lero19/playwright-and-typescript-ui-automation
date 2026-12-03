@@ -18,3 +18,22 @@ Feature: Product search
       | laptop     | 14.1-inch Laptop |
       | computer   | Simple Computer  |
       | smartphone | Smartphone       |
+
+    Examples: Case-insensitive and partial product searches
+      | searchTerm       | productName      |
+      | Laptop           | 14.1-inch Laptop |
+      | LAPTOP           | 14.1-inch Laptop |
+      | lap              | 14.1-inch Laptop |
+      | 14.1-inch        | 14.1-inch Laptop |
+      | 14.1-inch Laptop | 14.1-inch Laptop |
+      | Smartphone       | Smartphone       |
+      | SMARTPHONE       | Smartphone       |
+      | smart            | Smartphone       |
+      | phone            | Smartphone       |
+      | Computer         | Simple Computer  |
+      | COMPUTER         | Simple Computer  |
+      | simple computer  | Simple Computer  |
+      | Simple           | Simple Computer  |
+      | Simple Computer  | Simple Computer  |
+      | puter            | Simple Computer  |
+      | phone            | Smartphone       |

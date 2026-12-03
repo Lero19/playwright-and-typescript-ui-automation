@@ -31,6 +31,25 @@ Feature: Customer authentication and account access
       | WrongPassword123!    |
       | InvalidCredential456!|
 
+  @negative @security @unknown-account
+  Scenario Outline: Reject sign-in attempts for unknown customer accounts
+    When I open the login form from the header
+    And I attempt to authenticate with unknown email "<email>" and password "<password>"
+    Then access to the customer account should be denied
+    And an appropriate authentication error should be displayed
+    And the customer should remain unauthenticated
+
+    Examples: Unregistered identities
+      | email                    | password       |
+      | unknown01@example.com    | Password123!   |
+      | unknown02@example.com    | DemoUser#2026  |
+      | unknown03@example.com    | ShopLogin!456  |
+      | unknown04@example.com    | CorrectHorse9! |
+      | unknown05@example.com    | AegisTest#789  |
+      | unknown06@example.com    | SecurePass!23  |
+      | unknown07@example.com    | InvalidUser#1  |
+      | unknown08@example.com    | WelcomeBack9!  |
+
   @positive @account-recovery
   Scenario: Allow a customer to access the password recovery process
     When I open the login form from the header

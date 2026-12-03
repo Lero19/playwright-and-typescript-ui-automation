@@ -51,3 +51,61 @@ Feature: Customer registration
     Examples:
       | gender | firstName | lastName | email  | password | confirmPassword | message                                              |
       | male   | random    | random   | random | random   | Different#456   | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | different#456   | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | Passw0rd!24     | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | 12345678        | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | lowercase       | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | UPPERCASE       | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | A1!bcde         | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | Aegis!123Qa     | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | short           | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | mismatch#789   | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | EntirelyDifferent9! | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | Password 123!  | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | CaseSensitive9! | The password and confirmation password do not match. |
+      | female | random    | random   | random | random   | DifferentValue456! | The password and confirmation password do not match. |
+      | male   | random    | random   | random | random   | AnotherPass#99 | The password and confirmation password do not match. |
+
+  @negative @validation @email
+  Scenario Outline: Reject an email address with an invalid format
+    When I register as a "<gender>" customer named "random" "random" with email "<email>", password "random" and confirm password "match"
+    Then the registration should be rejected with validation feedback
+    And I should see the validation message "Wrong email"
+
+    Examples: Invalid email formats
+      | gender | email                    |
+      | male   | plainaddress             |
+      | female | missing-at.example.com   |
+      | male   | local-part-only@         |
+      | female | @missing-local.example   |
+      | male   | two@@example.com         |
+      | female | spaces in@example.com    |
+      | male   | user@ example.com        |
+      | female | user@example .com        |
+      | male   | user@example..com        |
+      | female | user..dots@example.com   |
+      | male   | .leading-dot@example.com |
+      | female | trailing-dot.@example.com|
+      | male   | user@.example.com        |
+      | female | user@-example.com        |
+      | male   | user@example-.com        |
+      | female | user@localhost           |
+      | male   | user@domain              |
+      | female | user@example.c           |
+
+  @negative @validation @password
+  Scenario Outline: Reject a password shorter than the store minimum
+    When I register as a "<gender>" customer named "random" "random" with email "random", password "<password>" and confirm password "match"
+    Then the registration should be rejected with validation feedback
+    And I should see the validation message "Password must meet the minimum length of 6 characters."
+
+    Examples: Passwords below six characters
+      | gender | password |
+      | male   | 12345    |
+      | female | abcde    |
+      | male   | A1!b     |
+      | female | short    |
+      | male   | 1234     |
+      | female | Aa1      |
+      | male   | pass     |
+      | female | 1!x      |

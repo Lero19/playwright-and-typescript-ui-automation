@@ -36,6 +36,18 @@ export class CartPage extends BasePage {
       .toBe(round2(unitPrice * qty));
   }
 
+  async updateQuantity(name: string, quantity: number): Promise<void> {
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new Error(`Cart quantity must be a positive integer; received ${quantity}.`);
+    }
+
+    const row = this.row(name);
+    await expect(row, `Cart should contain "${name}"`).toBeVisible();
+    await row.locator(S.cart.qtyInput).fill(String(quantity));
+    await this.page.locator(S.cart.update).click();
+    await expect(row.locator(S.cart.qtyInput)).toHaveValue(String(quantity));
+  }
+
   async expectLineCount(count: number): Promise<void> {
     await expect(this.page.locator(S.cart.row)).toHaveCount(count);
   }

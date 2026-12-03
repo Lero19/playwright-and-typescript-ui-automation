@@ -61,6 +61,27 @@ When('I add a laptop and a smartphone to my cart', async function(this: AegisWor
   await addProductFromSearch(this, 'smartphone', 'Smartphone');
 });
 
+When(
+  'I change the quantity of {string} to {int}',
+  async function(this: AegisWorld, productName: string, quantity: number) {
+    const item = commerceContext(this).cart.find((line) => line.name === productName);
+    if (!item) throw new Error(`No cart entry was recorded for "${productName}".`);
+
+    const pages = commercePages(this);
+    await pages.cart.openCart();
+    await pages.cart.updateQuantity(productName, quantity);
+    item.qty = quantity;
+  }
+);
+
+When('I open the {string} category from the header', async function(this: AegisWorld, category: string) {
+  await commercePages(this).navigation.openTopLevel(category);
+});
+
+Then('the {string} category page should be displayed', async function(this: AegisWorld, category: string) {
+  await commercePages(this).navigation.expectCategoryPage(category);
+});
+
 Then('my cart should contain {string}', async function(this: AegisWorld, productName: string) {
   const item = commerceContext(this).cart.find((line) => line.name === productName);
   if (!item) throw new Error(`No cart entry was recorded for "${productName}".`);

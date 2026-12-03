@@ -61,6 +61,13 @@ When(
   }
 );
 
+When(
+  'I attempt to authenticate with unknown email {string} and password {string}',
+  async function (this: CustomWorld, email: string, password: string) {
+    await this.loginPage.login(email, password);
+  }
+);
+
 Then(
   'access to the customer account should be denied',
   async function (this: CustomWorld) {
